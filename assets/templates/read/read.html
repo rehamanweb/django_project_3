@@ -1,0 +1,88 @@
+<!-- profile.html -->
+{% extends "commons/base.html" %}
+
+<!-- Overriding the navigation block -->
+{% block content %}
+
+{% include "commons/navbar.html" %}
+
+<!-- CONTENT start here -->
+
+<div class="container mt-5" style="min-height: 300px;">
+        <h1>Read Form</h1>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+                <h3>{{ message }}</h3>
+        </div>
+    {% endfor %}
+{% endif %}
+
+<div>
+  <form>
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Search</label>
+    <input type="text" name="search" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
+
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Student Name</th>
+      <th scope="col">Description</th>
+      <th scope="col">Image</th>
+      <th scope="col">Update</th>
+      <th scope="col">Delete</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for crudReadData in crudReadArray %}
+    <tr>
+      <th scope="row">{{crudReadData.id}}</th>
+      <td>{{crudReadData.stu_name}}</td>
+      <td>{{crudReadData.stu_description}}</td>
+      <td><img src="/media/{{crudReadData.stu_image}}" style="width: auto; height: 100px;" ></td>
+      <td><a href="/update/{{crudReadData.id}}/" class="btn btn-sm btn-success">UPDATE</a></td>
+      <td><a href="/delete/{{crudReadData.id}}/" class="btn btn-sm btn-danger">DELETE</a></td>
+    </tr>
+{% endfor %}
+</tbody>
+</table>
+
+<div>
+    <!-- PAGINATION station -->
+    <div class="col-12 card p-3 shadow-lg mx-auto">
+      <ul style="display: flex; flex-direction: row; list-style: none; gap: 20px; padding: 0; margin: 0;">
+      {% if crudReadArray.has_other_pages %}
+        {% for i in crudReadArray.paginator.page_range %}
+          {% if i == crudReadArray.number %}
+            
+                <li>
+                  <a href="?page={{i}}" style="color:red">{{i}}</a>
+                </li>
+            {% else %}
+                <li>
+                  <a href="?page={{i}}" style="color:green">{{i}}</a>
+                </li>
+          {% endif %}
+        {% endfor %}
+      {% endif %}
+      </ul>
+    </div>
+    <!-- PAGINATION end -->
+  </div>
+
+</div>
+
+<!-- CONTENT end here -->
+
+{% include "commons/links.html" %}
+
+{% include "read/footer_read.html" %}
+    
+{% endblock %}

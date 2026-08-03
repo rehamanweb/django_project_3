@@ -1,0 +1,55 @@
+<!-- profile.html -->
+{% extends "commons/base.html" %}
+
+<!-- Overriding the navigation block -->
+{% block content %}
+
+        {% include "commons/navbar.html" %}
+
+<!-- CONTENT start here -->
+
+<div class="container mt-5" style="min-height: 300px;">
+<h1>Home - Django-All</h1>
+<table class="table">
+  <thead>
+    <tr>
+      <th scope="col">#</th>
+      <th scope="col">Student Name</th>
+      <th scope="col">Telugu</th>
+      <th scope="col">English</th>
+      <th scope="col">Hindi</th>
+      <th scope="col">Total</th>
+      <th scope="col">Vote</th>
+    </tr>
+  </thead>
+  <tbody>
+{% for homeData in homeArray %}
+    <tr>
+      <th scope="row">{{homeData.id}}</th>
+      <td>{{homeData.name}}</td>
+      <td>{{homeData.telugu}}</td>
+      <td>{{homeData.English}}</td>
+      <td>{{homeData.hindi}}</td>
+      <td>{{homeData.total}}</td>
+      <td {% if homeData.total >= 150 %} style="background:green" {% else %} style="background:red" {% endif %} >
+        {% if homeData.total >= 150 %}
+        Pass 👍
+        {% else %}
+        Fail👎
+        {% endif %}
+
+        
+        </td>
+    </tr>
+{% endfor %}
+  </tbody>
+</table>
+</div>
+
+<!-- CONTENT end here -->
+
+        {% include "commons/links.html" %}
+
+        {% include "home/footer_home.html" %}
+    
+{% endblock %}

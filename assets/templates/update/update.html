@@ -1,0 +1,52 @@
+<!-- profile.html -->
+{% extends "commons/base.html" %}
+
+<!-- Overriding the navigation block -->
+{% block content %}
+
+{% include "commons/navbar.html" %}
+
+<!-- CONTENT start here -->
+
+<div class="container mt-5" style="min-height: 300px; height: auto;">
+<form class="col-6 card p-3 shadow-lg mx-auto" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<h1>Update Form</h1>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+                <h2>{{ message }}</h2>
+        </div>
+    {% endfor %}
+{% endif %}
+
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Name of the Student</label>
+    <input type="text" value="{{crudUpdateArray.stu_name}}" name="stu_name" required class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+  
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Description</label>
+    <textarea type="text" name="stu_description" required class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">{{crudUpdateArray.stu_description}}</textarea>
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Student Image</label>
+    <input type="file" name="stu_image" class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
+
+<!-- CONTENT end here -->
+
+{% include "commons/links.html" %}
+
+{% include "create/footer_create.html" %}
+    
+{% endblock %}

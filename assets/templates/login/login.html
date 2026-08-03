@@ -1,0 +1,46 @@
+<!-- profile.html -->
+{% extends "commons/base.html" %}
+
+<!-- Overriding the navigation block -->
+{% block content %}
+
+{% include "commons/navbar.html" %}
+
+<!-- CONTENT start here -->
+
+<div class="container mt-5" style="min-height: 300px; height: auto;">
+<form class="col-6 card p-3 shadow-lg mx-auto" method="post" enctype="multipart/form-data">
+{% csrf_token %}
+<h1>Login Form</h1>
+{% if messages %}
+    {% for message in messages %}
+        <div class="alert alert-{{ message.tags }}" role="alert">
+                <h3>{{ message }}</h3>
+        </div>
+    {% endfor %}
+{% endif %}
+
+  <div class="mb-3">
+    <label for="exampleInputEmail1" class="form-label">Username</label>
+    <input type="text" name="username" required class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp">
+  </div>
+
+  <div class="mb-3">
+    <label for="exampleInputPassword1" class="form-label">Password</label>
+    <input type="password" name="password" required class="form-control" id="exampleInputPassword1">
+  </div>
+  <div class="mb-3 form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+  <button type="submit" class="btn btn-primary">Submit</button>
+</form>
+</div>
+
+<!-- CONTENT end here -->
+
+{% include "commons/links.html" %}
+
+{% include "create/footer_create.html" %}
+    
+{% endblock %}
